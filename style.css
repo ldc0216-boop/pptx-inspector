@@ -1,0 +1,69 @@
+:root {
+  color-scheme: light;
+  --ink: #192821;
+  --muted: #52655a;
+  --paper: #f3f6f1;
+  --line: #d6e1d8;
+  --green: #256349;
+  --soft: #e5efe7;
+  font-family: Inter, "Microsoft YaHei UI", "PingFang SC", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+button { font: inherit; cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+button:focus-visible { outline: 3px solid #517e68; outline-offset: 3px; }
+.wrap { width: min(1056px, calc(100% - 48px)); margin-inline: auto; }
+.masthead { border-bottom: 1px solid var(--line); }
+.brand { min-height: 70px; display: flex; align-items: center; gap: 12px; font-weight: 700; }
+.mark { display: grid; place-items: center; height: 32px; width: 32px; color: white; background: var(--green); border-radius: 8px; font: 700 18px Georgia, serif; }
+.privacy { margin-left: auto; background: var(--soft); padding: 6px 11px; border-radius: 6px; color: var(--green); font-size: 13px; }
+.intro { padding: 64px 0 34px; }
+h1 { margin: 0; font-size: clamp(43px, 7.4vw, 80px); letter-spacing: -.07em; line-height: 1.1; }
+h1 span { color: var(--green); }
+.intro p { margin: 22px 0 0; font-size: 16px; color: var(--muted); line-height: 1.7; }
+.drop { text-align: center; padding: 37px 18px 32px; background: #fcfdfb; border: 1px dashed #87a494; border-radius: 16px; }
+.drop.dragging { background: var(--soft); border-style: solid; }
+.upload-icon { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--soft); color: var(--green); font-size: 28px; }
+.drop h2 { margin: 12px 0 6px; font-size: 21px; }
+.drop p { font-size: 14px; color: var(--muted); margin: 0 0 21px; }
+.primary, .secondary, .filter { border-radius: 7px; padding: 9px 14px; font-weight: 650; font-size: 14px; }
+.primary { color: white; background: var(--green); border: 1px solid var(--green); }
+.primary:hover:enabled { background: #194e38; }
+.secondary { background: white; color: var(--ink); border: 1px solid var(--line); }
+.secondary:hover:enabled { border-color: #87a494; }
+.drop .status { margin: 13px 0 0; overflow-wrap: anywhere; }
+.status:empty { display: none; }
+.drop .error { color: #a22929; }
+#report { margin-top: 48px; }
+.report-heading { display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+.report-heading h2, h3 { margin: 0; }
+.report-heading p { color: var(--muted); overflow-wrap: anywhere; margin: 6px 0 0; }
+.report-heading > button { flex-shrink: 0; }
+.metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 20px 0; }
+.metric, .table-card { background: #fff; border: 1px solid var(--line); border-radius: 11px; }
+.metric { padding: 16px; }
+.metric span, .note, footer, .pagination { color: var(--muted); font-size: 13px; }
+.metric strong { margin-top: 6px; display: block; font-size: clamp(17px, 2.4vw, 25px); font-variant-numeric: tabular-nums; }
+.toolbar, .pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 9px; padding: 13px 15px; }
+.filters { display: flex; flex-wrap: wrap; gap: 4px; }
+.filter { border: 0; background: transparent; color: var(--muted); padding: 6px 8px; }
+.filter[aria-pressed="true"] { background: var(--soft); color: var(--green); }
+.table-scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 590px; font-size: 14px; }
+th, td { padding: 11px 15px; border-bottom: 1px solid var(--line); text-align: left; }
+th { background: #f6f9f5; color: var(--muted); white-space: nowrap; }
+td:first-child { max-width: 250px; overflow-wrap: anywhere; }
+td:nth-child(4) { max-width: 180px; }
+td:nth-child(3) { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.note { line-height: 1.6; }
+footer { margin-block: 30px; padding-top: 14px; border-top: 1px solid var(--line); }
+footer span { margin-inline: 4px; }
+@media (max-width: 560px) {
+  .wrap { width: calc(100% - 32px); }
+  .intro { padding-top: 44px; }
+  .metrics { grid-template-columns: repeat(2, 1fr); }
+}

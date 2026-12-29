@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>PPTX 体检</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="vendor/zip.min.js" defer></script>
+  <script src="vendor/sha256.min.js" defer></script>
+  <script src="inspect.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="masthead"><div class="wrap brand"><span class="mark" aria-hidden="true">P</span> PPTX 体检 <span class="privacy">本机处理</span></div></header>
+  <main class="wrap">
+    <div class="intro">
+      <h1>你的 PPT 为什么<br>这么大<span>？</span></h1>
+      <p>找出最占空间的视频和图片，定位引用页码，识别重复打包的素材。</p>
+    </div>
+    <section id="drop" class="drop" aria-label="选择 PPTX 文件">
+      <span class="upload-icon" aria-hidden="true">↑</span>
+      <h2>拖入 PPTX 文件</h2>
+      <p>文件在浏览器内分析，保留原稿。</p>
+      <button id="choose" class="primary" type="button">选择文件</button>
+      <input id="file" type="file" accept=".pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation" hidden>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </section>
+    <section id="report" hidden aria-labelledby="report-title">
+      <div class="report-heading">
+        <div><h2 id="report-title">体检报告</h2><p id="filename"></p></div>
+        <button id="export" class="secondary" type="button">导出 CSV</button>
+      </div>
+      <div class="metrics" id="metrics"></div>
+      <div class="table-card">
+        <div class="toolbar"><h3>包内媒体</h3><div id="filters" class="filters" aria-label="筛选媒体"></div></div>
+        <div class="table-scroll">
+          <table><thead><tr><th scope="col">文件</th><th scope="col">类型</th><th scope="col">包内大小</th><th scope="col">直接引用页</th><th scope="col">重复组</th></tr></thead><tbody id="rows"></tbody></table>
+        </div>
+        <div class="pagination"><span id="result-count" role="status"></span><div><button id="prev" type="button" class="secondary">上一页</button> <button id="next" type="button" class="secondary">下一页</button></div></div>
+      </div>
+      <p class="note">页码按幻灯片顺序显示，仅统计直接引用。主题、母版、版式或备注里的素材可能没有页码。重复大小为估算。</p>
+    </section>
+  </main>
+  <footer class="wrap">PPTX 体检 <span>·</span> 适用于 PowerPoint 和 WPS 导出的 .pptx</footer>
+</body>
+</html>
